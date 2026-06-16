@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 7Solutions Assessment
 
-## Getting Started
+## Part 1 — Auto Delete Todo List
 
-First, run the development server:
+A three-column todo list built with **Next.js 16**, **Zustand**, and **TailwindCSS**, deployed on **Cloudflare Workers**.
+
+**Live demo:** https://7solutions-assessment.mark-anthony-rivas89.workers.dev
+
+### How it works
+
+- Items start in the **List** column as clickable buttons
+- Clicking a list item moves it to its type column (**Fruit** or **Vegetable**)
+- A progress bar counts down 5 seconds, then the item returns to the bottom of the main list
+- Clicking an item in its column returns it immediately
+
+### Stack
+
+- Next.js 16 (App Router, Webpack)
+- Zustand 5 for state management
+- TailwindCSS 4
+- Deployed via `@opennextjs/cloudflare` to Cloudflare Workers
+
+### Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Part 2 — Users API Transform (Optional)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+A **Fastify** HTTP server that fetches all users from [dummyjson.com/users](https://dummyjson.com/users) and groups them by department.
 
-## Learn More
+Located in [`api-transform/`](./api-transform/).
 
-To learn more about Next.js, take a look at the following resources:
+### Endpoint
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+GET /users/grouped
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Sample response
 
-## Deploy on Vercel
+```json
+{
+  "Engineering": {
+    "male": 10,
+    "female": 8,
+    "ageRange": "22-58",
+    "hair": { "Black": 4, "Brown": 6, "Blond": 3, "Red": 5 },
+    "addressUser": { "EmilyJohnson": "29112" }
+  }
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Fastify 5 (HTTP framework)
+- TypeScript (strict, ESM)
+- Parallel page fetching with `Promise.all` for performance
+- Single O(n) transform pass
+- Vitest — 7 unit tests
+
+### Run locally
+
+```bash
+cd api-transform
+npm install --include=dev
+npm run dev        # http://localhost:3001/users/grouped
+npm test           # run unit tests
+```
